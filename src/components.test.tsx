@@ -10,6 +10,7 @@ import { expect, test } from "vitest";
 import { fold } from "./Combobox.js";
 import * as ui from "./index.js";
 import {
+  Alert,
   Button,
   Card,
   Checkbox,
@@ -54,6 +55,26 @@ test("Combobox is a closed combobox showing the chosen label, with its options g
   expect(html.match(/role="option"/g)).toHaveLength(3);
   expect(html).toMatch(/aria-selected="true"[^>]*>Cackling Goose</);
   expect(html).not.toContain("No matches");
+});
+
+test("Alert announces errors with role=alert and the other tones with role=status", () => {
+  expect(renderToStaticMarkup(<Alert tone="error">x</Alert>)).toContain('role="alert"');
+  for (const tone of ["success", "warning", "info"] as const) {
+    expect(renderToStaticMarkup(<Alert tone={tone}>x</Alert>)).toContain('role="status"');
+  }
+});
+
+test("Alert has a named dismiss button only when onDismiss is given", () => {
+  expect(renderToStaticMarkup(<Alert>x</Alert>)).not.toContain("<button");
+  const html = renderToStaticMarkup(<Alert onDismiss={() => {}}>x</Alert>);
+  expect(html).toContain('aria-label="Dismiss"');
+  expect(
+    renderToStaticMarkup(
+      <Alert onDismiss={() => {}} dismissLabel="Close">
+        x
+      </Alert>,
+    ),
+  ).toContain('aria-label="Close"');
 });
 
 test("Checkbox is a native checkbox inside its label", () => {
@@ -276,6 +297,16 @@ const SAMPLES: Record<string, ReactNode> = {
         { value: "b", label: "B" },
       ]}
     />
+  ),
+  Alert: (
+    <>
+      <Alert tone="success">Saved</Alert>
+      <Alert tone="error" onDismiss={() => {}}>
+        Conflict
+      </Alert>
+      <Alert tone="warning">Careful</Alert>
+      <Alert>Info</Alert>
+    </>
   ),
   Select: <Select />,
   Checkbox: <Checkbox label="Label" />,

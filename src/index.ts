@@ -1,5 +1,6 @@
 // The package's components. The tokens they use come from theme.css.
 
+export { Alert } from "./Alert.js";
 export { Button } from "./Button.js";
 export { Card } from "./Card.js";
 export { Checkbox } from "./Checkbox.js";

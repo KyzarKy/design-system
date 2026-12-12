@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.8.0
+
+`Alert` ([ADR 0008](docs/decisions/0008-alert.md)). No existing component's API changes.
+
+- **`Alert`** is a message about what just happened, in `success`, `error`, `warning`, or `info`
+  (the default). An `error` has `role="alert"`; the others have `role="status"`. Pass
+  `onDismiss` for a dismiss button, named "Dismiss" unless `dismissLabel` says otherwise.
+
 ## 0.7.0
 
 `Combobox`, and four pieces from Bird Behaviors
