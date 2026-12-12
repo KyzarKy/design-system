@@ -1,6 +1,6 @@
 # ADR 0008: Alert
 
-**Status:** proposed. Ky asked for a component to show messages about the status of actions.
+**Status:** accepted, 2026-12-11, when #10 merged and 0.8.0 is published. Ky asked for a component to show messages about the status of actions.
 
 ## Decision
 
