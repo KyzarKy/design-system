@@ -5,6 +5,7 @@
 
 import type { ReactNode } from "react";
 import { Button } from "./Button.js";
+import { CloseIcon } from "./CloseIcon.js";
 
 const TONES = {
   success: "border-success/40 bg-success/15 text-success",
@@ -34,17 +35,7 @@ export function Alert({
       <div>{children}</div>
       {onDismiss && (
         <Button variant="ghost" size="icon" aria-label={dismissLabel} onClick={onDismiss}>
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 12 12"
-            className="size-3"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-          >
-            <path d="M2 2l8 8M10 2l-8 8" />
-          </svg>
+          <CloseIcon />
         </Button>
       )}
     </div>

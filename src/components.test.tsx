@@ -68,6 +68,8 @@ test("Alert has a named dismiss button only when onDismiss is given", () => {
   expect(renderToStaticMarkup(<Alert>x</Alert>)).not.toContain("<button");
   const html = renderToStaticMarkup(<Alert onDismiss={() => {}}>x</Alert>);
   expect(html).toContain('aria-label="Dismiss"');
+  expect(html).toMatch(/<svg aria-hidden="true"/);
+  expect(html).not.toContain("×");
   expect(
     renderToStaticMarkup(
       <Alert onDismiss={() => {}} dismissLabel="Close">
@@ -209,6 +211,9 @@ test("Modal is a dialog named by its title, with a close button and a focusable 
   expect(html).toMatch(new RegExp(`^<dialog aria-labelledby="${titleId}"`));
   // The header, with the title and the close button, comes before the scrolling body.
   expect(html).toMatch(/<header [^>]*><h2 [^>]*>How it works<\/h2><button [^>]*aria-label="Close"/);
+  // The X is a drawn icon, not the "×" character, which sits below the title's center.
+  expect(html).toMatch(/aria-label="Close"[^>]*><svg aria-hidden="true"/);
+  expect(html).not.toContain("×");
   expect(html).toMatch(/<\/header><section [^>]*tabindex="0"[^>]*><p>Body<\/p><\/section>/);
 });
 

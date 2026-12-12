@@ -2,11 +2,14 @@
 
 ## 0.8.0
 
-`Alert` ([ADR 0008](docs/decisions/0008-alert.md)). No existing component's API changes.
+`Alert` ([ADR 0008](docs/decisions/0008-alert.md)), and a fix to `Modal`'s close button. No
+existing component's API changes.
 
 - **`Alert`** is a message about what just happened, in `success`, `error`, `warning`, or `info`
   (the default). An `error` has `role="alert"`; the others have `role="status"`. Pass
   `onDismiss` for a dismiss button, named "Dismiss" unless `dismissLabel` says otherwise.
+- **Fixed: `Modal`'s close X is centered on the title.** It was the "×" character, which sits
+  about 2px below the center of the text beside it. It's now a drawn icon, shared with `Alert`.
 
 ## 0.7.0
 
