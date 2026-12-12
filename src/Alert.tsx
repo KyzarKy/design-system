@@ -3,7 +3,7 @@
 // a /15 fill of itself, the pairs theme.test.ts checks for contrast (Tag's tones). There is no
 // info token, so `info` uses primary.
 
-import type { ReactNode } from "react";
+import { type ReactNode, useEffect, useRef, useState } from "react";
 import { Button } from "./Button.js";
 import { CloseIcon } from "./CloseIcon.js";
 
@@ -14,21 +14,45 @@ const TONES = {
   info: "border-primary/40 bg-primary/15 text-primary",
 };
 
+// Milliseconds before an Alert dismisses itself; 0 stays until dismissed. A success or info
+// message is read once and done. An error or warning may be needed again, so it stays.
+const DURATION = { success: 8000, error: 0, warning: 0, info: 8000 };
+
 export function Alert({
   tone = "info",
+  duration = DURATION[tone],
   onDismiss,
   dismissLabel = "Dismiss",
   children,
 }: {
   tone?: keyof typeof TONES;
-  /** Shows a dismiss button. The caller stops rendering the Alert. */
+  /** Shows a dismiss button, and is called when the button is pressed or `duration` runs out.
+   * The caller stops rendering the Alert. */
   onDismiss?: () => void;
+  /** Milliseconds until `onDismiss` is called by itself, 0 for never. Defaults by tone. The
+   * count stops while the pointer or keyboard focus is on the Alert, and starts over after. */
+  duration?: number;
   /** The dismiss button's accessible name. */
   dismissLabel?: string;
   children: ReactNode;
 }) {
+  const [paused, setPaused] = useState(false);
+  const dismiss = useRef(onDismiss);
+  dismiss.current = onDismiss;
+  const timed = Boolean(onDismiss) && duration > 0;
+  useEffect(() => {
+    if (!timed || paused) return;
+    const timer = setTimeout(() => dismiss.current?.(), duration);
+    return () => clearTimeout(timer);
+  }, [timed, paused, duration]);
+
   return (
+    // biome-ignore lint/a11y/noStaticElementInteractions: the handlers only pause the timer.
     <div
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onFocus={() => setPaused(true)}
+      onBlur={() => setPaused(false)}
       role={tone === "error" ? "alert" : "status"}
       className={`flex items-center justify-between gap-3 rounded-xl border px-4 py-3 text-sm ${TONES[tone]}`}
     >
