@@ -7,6 +7,7 @@
 
 import { type ReactNode, useEffect, useId, useRef } from "react";
 import { Button } from "./Button.js";
+import { CloseIcon } from "./CloseIcon.js";
 
 interface ModalProps {
   open: boolean;
@@ -60,9 +61,8 @@ export function Modal({ open, onClose, title, children }: ModalProps) {
             size="icon"
             aria-label="Close"
             onClick={() => dialog.current?.close()}
-            className="text-xl"
           >
-            ×
+            <CloseIcon />
           </Button>
         </header>
         <section
