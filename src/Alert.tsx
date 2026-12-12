@@ -29,11 +29,17 @@ export function Alert({
   return (
     <div
       role={tone === "error" ? "alert" : "status"}
-      className={`flex items-start justify-between gap-3 rounded-xl border px-4 py-3 text-sm ${TONES[tone]}`}
+      className={`flex items-center justify-between gap-3 rounded-xl border px-4 py-3 text-sm ${TONES[tone]}`}
     >
       <div>{children}</div>
       {onDismiss && (
-        <Button variant="ghost" size="icon" aria-label={dismissLabel} onClick={onDismiss}>
+        <Button
+          variant="ghost"
+          size="icon"
+          aria-label={dismissLabel}
+          onClick={onDismiss}
+          className="text-xl"
+        >
           ×
         </Button>
       )}
