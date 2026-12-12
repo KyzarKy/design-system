@@ -10,7 +10,7 @@ existing component's API changes.
   `onDismiss` for a dismiss button, named "Dismiss" unless `dismissLabel` says otherwise.
   With `onDismiss`, `success` and `info` call it after 8 seconds and `error` and `warning` stay
   until dismissed; `duration` sets the milliseconds (0 for never). The count stops while the
-  pointer or focus is on the alert.
+  pointer or focus is on the alert, or the tab is hidden.
 - **Fixed: `Modal`'s close X is centered on the title.** It was the "×" character, which sits
   about 2px below the center of the text beside it. It's now a drawn icon, shared with `Alert`.
 

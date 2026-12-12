@@ -30,21 +30,30 @@ export function Alert({
    * The caller stops rendering the Alert. */
   onDismiss?: () => void;
   /** Milliseconds until `onDismiss` is called by itself, 0 for never. Defaults by tone. The
-   * count stops while the pointer or keyboard focus is on the Alert, and starts over after. */
+   * count stops while the pointer or keyboard focus is on the Alert or the tab is hidden, and
+   * starts over after. */
   duration?: number;
   /** The dismiss button's accessible name. */
   dismissLabel?: string;
   children: ReactNode;
 }) {
   const [paused, setPaused] = useState(false);
+  const [hidden, setHidden] = useState(false);
   const dismiss = useRef(onDismiss);
   dismiss.current = onDismiss;
   const timed = Boolean(onDismiss) && duration > 0;
+  // A tab in the background, or a minimized window, isn't being read.
   useEffect(() => {
-    if (!timed || paused) return;
+    const sync = () => setHidden(document.hidden);
+    sync();
+    document.addEventListener("visibilitychange", sync);
+    return () => document.removeEventListener("visibilitychange", sync);
+  }, []);
+  useEffect(() => {
+    if (!timed || paused || hidden) return;
     const timer = setTimeout(() => dismiss.current?.(), duration);
     return () => clearTimeout(timer);
-  }, [timed, paused, duration]);
+  }, [timed, paused, hidden, duration]);
 
   return (
     // biome-ignore lint/a11y/noStaticElementInteractions: the handlers only pause the timer.

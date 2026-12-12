@@ -17,7 +17,7 @@ no open state: the caller stops rendering it.
 **Auto-dismiss.** With `onDismiss`, a `success` or `info` alert calls it after 8 seconds; an
 `error` or `warning` alert stays until dismissed. `duration` (milliseconds, 0 for never)
 overrides the default per alert. The count stops while the pointer or keyboard focus is on the
-alert, and starts over when they leave, so a message being read isn't pulled away. Without
+alert or the browser tab is hidden, and starts over when they leave or the tab returns, so a message being read isn't pulled away. Without
 `onDismiss` nothing can dismiss the alert, so nothing times out.
 
 Why those numbers, from what was found:
